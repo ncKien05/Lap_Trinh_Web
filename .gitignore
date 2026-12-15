@@ -1,3 +1,5 @@
 .env
 *.sql.gz
 *-backup.sql
+/portable/dist/
+/portable/runtime-cache/
