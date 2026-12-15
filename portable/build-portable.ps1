@@ -25,14 +25,8 @@ function Ensure-Runtime($kind, $url, $target) {
 Ensure-Runtime 'php' $PhpUrl (Join-Path $cache 'php')
 Ensure-Runtime 'mariadb' $MariaDbUrl (Join-Path $cache 'mariadb')
 New-Item -ItemType Directory -Force -Path (Join-Path $dist 'runtime\php'), (Join-Path $dist 'runtime\mariadb') | Out-Null
-function Copy-Runtime($name) {
-    $source = Join-Path $cache $name
-    $target = Join-Path $dist ("runtime\" + $name)
-    & robocopy $source $target /E /NFL /NDL /NJH /NJS /NP | Out-Null
-    if ($LASTEXITCODE -gt 7) { throw "Không thể copy runtime $name (robocopy exit code $LASTEXITCODE)." }
-}
-Copy-Runtime 'php'
-Copy-Runtime 'mariadb'
+Copy-Item (Join-Path $cache 'php\*') (Join-Path $dist 'runtime\php') -Recurse -Force
+Copy-Item (Join-Path $cache 'mariadb\*') (Join-Path $dist 'runtime\mariadb') -Recurse -Force
 Copy-Item (Join-Path $portable 'start.ps1'), (Join-Path $portable 'stop.ps1'), (Join-Path $portable 'php.ini') $dist -Force
 New-Item -ItemType Directory -Force -Path (Join-Path $dist 'app'), (Join-Path $dist 'data') | Out-Null
 $projectRoot = Split-Path $portable -Parent
