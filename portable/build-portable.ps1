@@ -24,7 +24,6 @@ function Ensure-Runtime($kind, $url, $target) {
 }
 Ensure-Runtime 'php' $PhpUrl (Join-Path $cache 'php')
 Ensure-Runtime 'mariadb' $MariaDbUrl (Join-Path $cache 'mariadb')
-New-Item -ItemType Directory -Force -Path (Join-Path $dist 'runtime\php'), (Join-Path $dist 'runtime\mariadb') | Out-Null
 Copy-Item (Join-Path $cache 'php\*') (Join-Path $dist 'runtime\php') -Recurse -Force
 Copy-Item (Join-Path $cache 'mariadb\*') (Join-Path $dist 'runtime\mariadb') -Recurse -Force
 Copy-Item (Join-Path $portable 'start.ps1'), (Join-Path $portable 'stop.ps1'), (Join-Path $portable 'php.ini') $dist -Force
