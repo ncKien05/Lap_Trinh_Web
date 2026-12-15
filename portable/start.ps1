@@ -1,5 +1,5 @@
 $ErrorActionPreference = 'Stop'
-$root = Split-Path -Parent $PSScriptRoot
+$root = $PSScriptRoot
 $app = Join-Path $root 'app'
 $phpRoot = Join-Path $root 'runtime\php'
 $dbRoot = Join-Path $root 'runtime\mariadb'
