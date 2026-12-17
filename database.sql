@@ -1,6 +1,8 @@
 -- Hệ thống Quản lý Đơn hàng
 -- Database Schema & Sample Data
 
+SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci;
+
 -- Tạo database nếu chưa tồn tại
 CREATE DATABASE IF NOT EXISTS `order_management`
     CHARACTER SET utf8mb4
